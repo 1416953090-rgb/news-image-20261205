@@ -60,13 +60,14 @@ def wrap(draw, text, fnt, max_w):
 
 LEADS = [
     {
-        "n": 1, "tag": "THE GAMBIA · ELECTION", "scene": "ballot", "chip": "1.1M+ VOTERS",
-        "headline": "Gambians vote as Barrow seeks a third term",
-        "body": "Polls opened at 08:00 GMT for 1.1 million voters choosing among "
-                "seven candidates by marble ballot; results are expected Sunday night.",
+        "n": 1, "tag": "THE GAMBIA · ELECTION", "scene": "ballot", "chip": "38.2% PARTIAL",
+        "headline": "Barrow leads partial count in Gambia vote",
+        "body": "Polls closed at 17:00 GMT. With 7.5% counted by 00:37 GMT, "
+                "Barrow had 38.2%, Darboe 26.6%, Bensouda 24.5%; official "
+                "results are due Sunday night.",
         "why": "Only the second election since Jammeh's 2017 ouster — a test of "
                "West African term limits.",
-        "sources": "Al Jazeera · AFP · Reuters", "badge": "CONFIRMED",
+        "sources": "Al Jazeera · IEC via Seneweb · Reuters", "badge": "CONFIRMED",
         "pin": (-16.6, 13.45),
     },
     {
@@ -80,14 +81,14 @@ LEADS = [
         "pin": (30.5, 50.45),
     },
     {
-        "n": 3, "tag": "UNITED STATES · JUSTICE", "scene": "court", "chip": "FIRST IN 65 YRS",
-        "headline": "Fort Hood set for first military execution since 1961",
-        "body": "After the Supreme Court denied a final stay on Friday, ex-Maj. "
-                "Nidal Hasan faces a firing squad at 1 p.m. CST for the 2009 "
-                "shooting that killed 13.",
+        "n": 3, "tag": "UNITED STATES · JUSTICE", "scene": "court", "chip": "19:17 GMT",
+        "headline": "Hasan executed: first since 1961",
+        "body": "A 14-soldier firing squad executed ex-Maj. Nidal Hasan at "
+                "Fort Hood; he was pronounced dead at 19:17 GMT before 55 "
+                "victims and family witnesses.",
         "why": "First US court-martial execution in 65 years — and the first by "
                "firing squad since WWII.",
-        "sources": "Reuters · AP · SCOTUS", "badge": "CONFIRMED",
+        "sources": "US Army · Reuters · CNN · AP", "badge": "OFFICIAL",
         "pin": (-97.7, 31.1),
     },
 ]
@@ -138,11 +139,11 @@ SMALL = [
      "body": "Her festival hosts Le Pen on Sunday and Abascal on 12 Dec "
              "as Europe's right unites.",
      "sources": "Guardian · The Times", "badge": "CONFIRMED", "pin": (12.5, 41.9)},
-    {"n": 13, "tag": "EUROPE · FOOTBALL", "scene": "stadium", "chip": "8 DECIDERS",
-     "headline": "Seven World Cup places decided tonight",
-     "body": "Eight second legs settle Brazil 2027 berths; England lead "
-             "Ukraine 4–0, Italy lead Finland.",
-     "sources": "UEFA · AFP", "badge": "OFFICIAL", "pin": (-21.9, 64.1)},
+    {"n": 13, "tag": "EUROPE · FOOTBALL", "scene": "stadium", "chip": "7 QUALIFY",
+     "headline": "Seven teams book Brazil 2027 places",
+     "body": "Iceland's first World Cup; England 3–0 Ukraine, Norway 7–0 "
+             "Wales. Sweden, Netherlands, Ireland, Italy also through.",
+     "sources": "Reuters · UEFA", "badge": "CONFIRMED", "pin": (-21.9, 64.1)},
     {"n": 14, "tag": "UNITED KINGDOM · AI", "scene": "crown", "chip": "'STOP TRAINING'",
      "headline": "AI godfather: halt training as King's code lands",
      "body": "Bengio says guardrails are too late; the King's 10 AI "
@@ -166,19 +167,19 @@ SMALL = [
 ]
 
 STATS = [
-    ("1.1M+", "Gambians voting on Barrow's third term"),
-    ("28th", "Zaporizhzhia blackout; cuts all day"),
-    ("65 yrs", "since last US military execution"),
-    ("−17%", "Bitcoin in 24h; $3.8bn liquidated"),
-    ("3rd night", "Houthi attacks on Riyadh repelled"),
-    ("7 places", "Women's World Cup berths decided tonight"),
+    ("38.2%", "Barrow leads Gambia partial count (7.5% in)"),
+    ("19:17", "GMT: Hasan executed at Fort Hood"),
+    ("1:23.956", "Hadjar's maiden F1 pole, Abu Dhabi"),
+    ("3–0", "Chelsea rout 10-man Liverpool"),
+    ("21:00", "UTC: NROL-132 launched and deployed"),
+    ("7", "Women's World Cup berths sealed Saturday"),
 ]
 
 BRIEFS = [
-    ("SPACE", "SpaceX NROL-132 launch set 19:48 UTC", "SpaceX"),
+    ("SPACE", "NROL-132 launched 21:00 UTC; deployment confirmed", "NRO · SFN"),
     ("INDIA", "Modi at police chiefs' summit, Tirupati", "PMO"),
-    ("F1", "Qualifying sets title-decider grid 14:00 UTC", "FIA"),
-    ("EPL", "Chelsea host Liverpool, Stamford Bridge 12:30", "TNT"),
+    ("F1", "Hadjar maiden pole 1:23.956; Antonelli 2nd", "FIA · F1"),
+    ("EPL", "Chelsea 3–0 Liverpool; Barcola sent off", "LFC · Al Jazeera"),
     ("CHESS", "Rest day; Sindarov leads Gukesh 5.5–3.5", "FIDE"),
     ("N. KOREA", "Seoul: nuclear-sub hull in final stage", "Yonhap"),
     ("EUROPE", "EU €1.8bn for Ukraine air defence (Fri)", "EC"),
@@ -682,8 +683,8 @@ def render():
     draw.text((W - M - draw.textlength(meta, font=font(SANS, 11)), 8), meta,
               font=font(SANS, 11), fill=(200, 210, 230))
     draw.text((M, 21), "Saturday 5 December 2026", font=font(SERIF, 44), fill=(255, 255, 255))
-    ticker = ("Gambia votes  ·  Ukraine in the dark  ·  Fort Hood execution set  ·  "
-              "F-16 claims clash over Hormuz  ·  Bitcoin under $50k")
+    ticker = ("Barrow leads partial count  ·  Hasan executed at Fort Hood  ·  "
+              "Hadjar takes maiden pole  ·  Chelsea 3–0 Liverpool  ·  NROL-132 in orbit")
     draw.text((M, 66), ticker, font=font(SANS_BOLD, 13), fill=(255, 214, 130))
 
     # Stat strip
@@ -739,9 +740,9 @@ def render():
     # UTC timeline strip
     y = 962
     draw.rectangle([0, y, W, y + 16], fill=(240, 236, 224))
-    tl = ("THE DAY IN UTC — 00:00 Ukraine cuts begin · 08:00 Gambia polls open · "
-          "12:30 Chelsea–Liverpool · 14:00 F1 qualifying · 17:00 Gambia polls close · "
-          "19:00 Fort Hood execution · 19:48 SpaceX launch")
+    tl = ("THE DAY IN UTC — 12:30 Chelsea 3–0 Liverpool · 14:00 Hadjar pole · "
+          "17:00 Gambia polls close · 19:17 Hasan executed · 21:00 NROL-132 up · "
+          "00:37 Gambia 7.5% counted")
     draw.text((M, y + 3), tl, font=font(SANS, 10), fill=(80, 76, 68))
 
     # Date-check strip
